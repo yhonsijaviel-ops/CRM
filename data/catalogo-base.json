@@ -1,0 +1,107 @@
+{
+  "currency": "DOP",
+  "dailyGoal": 18000,
+  "combos": [
+    {
+      "id": "tpl_burger_clasica",
+      "name": "Hamburguesa Clásica con Papas",
+      "category": "Hamburguesas",
+      "price": 380,
+      "cost": 135,
+      "imageKey": "burger"
+    },
+    {
+      "id": "tpl_burger_doble_smash",
+      "name": "Combo Doble Smash & Tocino",
+      "category": "Hamburguesas",
+      "price": 495,
+      "cost": 185,
+      "imageKey": "burger"
+    },
+    {
+      "id": "tpl_burger_bbq",
+      "name": "Hamburguesa BBQ Crispy",
+      "category": "Hamburguesas",
+      "price": 460,
+      "cost": 165,
+      "imageKey": "burger"
+    },
+    {
+      "id": "tpl_hotdog_clasico",
+      "name": "Hot Dog Clásico Americano",
+      "category": "Hot Dogs",
+      "price": 240,
+      "cost": 80,
+      "imageKey": "hotdog"
+    },
+    {
+      "id": "tpl_hotdog_bacon",
+      "name": "Combo Perro Bacon & Cebolla",
+      "category": "Hot Dogs",
+      "price": 345,
+      "cost": 120,
+      "imageKey": "hotdog"
+    },
+    {
+      "id": "tpl_pollo_crujiente",
+      "name": "Burger de Pollo Crujiente",
+      "category": "Pollo",
+      "price": 425,
+      "cost": 150,
+      "imageKey": "pollo"
+    },
+    {
+      "id": "tpl_tenders_pollo",
+      "name": "Tenders de Pollo + Papas Gajo",
+      "category": "Pollo",
+      "price": 440,
+      "cost": 155,
+      "imageKey": "pollo"
+    },
+    {
+      "id": "tpl_papas_aros",
+      "name": "Papas Fritas + Aros de Cebolla",
+      "category": "Acompañamientos",
+      "price": 215,
+      "cost": 60,
+      "imageKey": "papas"
+    },
+    {
+      "id": "tpl_refresco_artesanal",
+      "name": "Refresco Artesanal 500ml",
+      "category": "Bebidas",
+      "price": 95,
+      "cost": 28,
+      "imageKey": "bebida"
+    },
+    {
+      "id": "tpl_malteada_choco",
+      "name": "Malteada Clásica Chocolate",
+      "category": "Bebidas",
+      "price": 225,
+      "cost": 70,
+      "imageKey": "bebida"
+    }
+  ],
+  "sampleCustomer": {
+    "name": "Sofía Mendoza",
+    "phone": "809 482 9034",
+    "favoriteCombo": "Combo Doble Smash & Tocino",
+    "preferences": "Sin cebolla cruda, aderezo chipotle aparte",
+    "loyaltyTier": "VIP"
+  },
+  "samplePromotion": {
+    "title": "15% en Combos para Frecuentes",
+    "code": "BRASA15",
+    "discountPercent": 15,
+    "targetTier": "Frecuente"
+  },
+  "sampleInventory": {
+    "name": "Carne Smash 120g",
+    "unit": "porciones",
+    "currentStock": 42,
+    "minStock": 25,
+    "peakDemandPerHour": 18,
+    "supplier": "Carnes del Norte"
+  }
+}

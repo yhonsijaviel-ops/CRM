@@ -1,0 +1,358 @@
+{
+  "entities": {
+    "Stand": {
+      "title": "Stand",
+      "description": "Configuración y perfil operativo del puesto de comida rápida.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "dailyGoal": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["DOP", "MXN", "USD", "COP", "EUR"]
+        },
+        "seeded": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "dailyGoal", "currency", "seeded", "createdAt", "updatedAt"]
+    },
+    "Combo": {
+      "title": "Combo",
+      "description": "Producto o combo del menú con precio de venta y costo para análisis de rentabilidad.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Hamburguesas", "Hot Dogs", "Pollo", "Bebidas", "Acompañamientos"]
+        },
+        "price": {
+          "type": "number"
+        },
+        "cost": {
+          "type": "number"
+        },
+        "imageKey": {
+          "type": "string",
+          "enum": ["burger", "hotdog", "pollo", "papas", "bebida", "custom"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "category", "price", "cost", "imageKey", "active", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Cliente frecuente del puesto con preferencias, historial de consumo y nivel de fidelidad.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "favoriteCombo": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "preferences": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "visitsCount": {
+          "type": "number"
+        },
+        "totalSpent": {
+          "type": "number"
+        },
+        "loyaltyTier": {
+          "type": "string",
+          "enum": ["Nuevo", "Frecuente", "VIP"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "phone", "favoriteCombo", "preferences", "visitsCount", "totalSpent", "loyaltyTier", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido registrado en el puesto con detalle de combos, método de pago, canal, estado y franja horaria.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "items": {
+          "type": "array",
+          "description": "Lista acotada de líneas del pedido (máximo 10 elementos)."
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "totalCost": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "promoCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Efectivo", "Tarjeta", "Transferencia", "Pago Móvil", "Mixto"]
+        },
+        "paymentSplits": {
+          "type": "array",
+          "description": "Desglose de pagos cuando el cliente paga con uno o varios métodos (máx. 4)."
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["Mostrador", "Para llevar", "Domicilio"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pendiente", "Preparando", "Entregado", "Cancelado"]
+        },
+        "hourSlot": {
+          "type": "number"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "orderNumber",
+        "customerId",
+        "customerName",
+        "itemsSummary",
+        "items",
+        "itemCount",
+        "totalAmount",
+        "totalCost",
+        "discountAmount",
+        "promoCode",
+        "paymentMethod",
+        "channel",
+        "status",
+        "hourSlot",
+        "dateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Promoción o campaña de fidelización dirigida a clientes del puesto.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "discountPercent": {
+          "type": "number"
+        },
+        "targetTier": {
+          "type": "string",
+          "enum": ["Todos", "Frecuente", "VIP"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "redemptions": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "code", "discountPercent", "targetTier", "active", "redemptions", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Insumo de inventario con stock actual, mínimo y consumo estimado en hora pico.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "currentStock": {
+          "type": "number"
+        },
+        "minStock": {
+          "type": "number"
+        },
+        "peakDemandPerHour": {
+          "type": "number"
+        },
+        "supplier": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "unit", "currentStock", "minStock", "peakDemandPerHour", "supplier", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/stands/{standId}": {
+      "schema": "Stand",
+      "description": "Documento raíz del puesto de comida rápida perteneciente al propietario autenticado."
+    },
+    "/stands/{standId}/combos/{comboId}": {
+      "schema": "Combo",
+      "description": "Catálogo de combos y precios/costos del puesto."
+    },
+    "/stands/{standId}/customers/{customerId}": {
+      "schema": "Customer",
+      "description": "Base de clientes frecuentes y sus preferencias (PII restringida al propietario)."
+    },
+    "/stands/{standId}/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Registro diario de pedidos y ventas por franja horaria."
+    },
+    "/stands/{standId}/promotions/{promoId}": {
+      "schema": "Promotion",
+      "description": "Promociones activas para fidelización de clientes."
+    },
+    "/stands/{standId}/inventory/{itemId}": {
+      "schema": "InventoryItem",
+      "description": "Control de insumos e inventario calculado para horas pico."
+    }
+  }
+}
